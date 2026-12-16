@@ -79,10 +79,10 @@ details{margin-top:18px}summary{cursor:pointer;font-weight:600;min-height:44px;d
   <div>
    <div class="kick">Brimley FC · Northern Michigan Faux Football League · through matchweek 21</div>
    <h1>Sonny rolls matchweek 22</h1>
-   <p>Sonny has the hot hand and one fewer roll than Sam, so handing Sonny the dice evens the books at 8 rolls each. After that, alternate. The dice don't care who throws them, but fairness does.</p>
+   <p>Sonny has the hotter hand and one fewer roll than Sam, so handing Sonny the dice evens the books at 8 rolls each. After that, alternate. The dice don't care who throws them, but fairness does.</p>
    <div class="tally">
-    <div><b>24</b><span>goals in 15 rolled matches</span></div>
-    <div><b class="son" style="color:#ffb48a">16</b><span>Sonny · 7 rolls</span></div>
+    <div><b>20</b><span>goals in 15 rolled matches</span></div>
+    <div><b class="son" style="color:#ffb48a">12</b><span>Sonny · 7 rolls</span></div>
     <div><b style="color:#a9c8ff">8</b><span>Sam · 8 rolls</span></div>
     <div><b>2.0</b><span>goals the dice average per match</span></div>
    </div>
@@ -99,7 +99,7 @@ details{margin-top:18px}summary{cursor:pointer;font-weight:600;min-height:44px;d
  <p class="mut">Three fair ways to settle it. Two point at Sonny.</p>
  <div class="who">
   <div class="card"><h3>Even the count</h3><p>Sam 8 rolls, Sonny 7. One more for Sonny makes it 8–8.</p><div class="pick son">→ Sonny</div></div>
-  <div class="card"><h3>Ride the hot hand</h3><p>Sonny is at 2.29 goals a roll; Sam at 1.00. Pure superstition, but it's tradition.</p><div class="pick son">→ Sonny</div></div>
+  <div class="card"><h3>Ride the hotter hand</h3><p>Sonny is at 1.71 goals a roll; Sam at 1.00. Pure superstition, but it's tradition.</p><div class="pick son">→ Sonny</div></div>
   <div class="card"><h3>Whose turn is it?</h3><p>Sonny threw the last three (MW19–21). Sam hasn't touched the dice since MW18.</p><div class="pick sam">→ Sam</div></div>
  </div>
  <p class="mut" style="margin-top:14px">Sam isn't "due" a big one: every throw is a fresh 2.0-goal average no matter how cold the last eight were.</p>
@@ -110,15 +110,14 @@ details{margin-top:18px}summary{cursor:pointer;font-weight:600;min-height:44px;d
  <p>Each match is two dice, one per half. A 1, 2 or 3 scores that many goals; a 4, 5 or 6 scores nothing. Scoring dice are outlined.</p>
  <div class="legend"><span class="sam">Sam rolled</span><span class="son">Sonny rolled</span><span style="color:var(--mut)">No roll logged</span></div>
  <div class="tl" id="tl"></div>
- <p class="note"><b>Check MW21:</b> Sonny's 4 and 2 is logged as 6 goals, but by the dice table it's 2. If that's a cup bonus or multiplier, great; if it's a typo, Sonny's total drops to 12 (1.71 a roll) and the verdict doesn't change.</p>
 </div></section>
 
 <section><div class="wrap two">
  <div>
-  <h2>Sonny is running hot, Sam ice cold</h2>
+  <h2>Sonny is near par, Sam ice cold</h2>
   <p>Goals scored against what the dice should have produced (2 per roll, black tick).</p>
   <div id="ledger"></div>
-  <p class="mut">Sam is 8 goals behind the dice. Half of Sam's 16 dice landed on a 5 or 6.</p>
+  <p class="mut">Sonny is 2 goals short of the dice; Sam is 8 behind. Half of Sam's 16 dice landed on a 5 or 6.</p>
  </div>
  <div>
   <h2>Scoring dice</h2>
@@ -170,7 +169,7 @@ details{margin-top:18px}summary{cursor:pointer;font-weight:600;min-height:44px;d
 
 <script>
 {
-const R=[[6,'son',5,3,3],[7,'son',2,1,3],[8,null],[9,'son',5,6,0],[10,'sam',5,6,0],[11,'sam',2,1,3],[12,'sam',6,6,0],[13,'sam',5,3,3],[14,'sam',5,1,1],[15,'son',4,2,2],[16,'sam',4,4,0],[17,'sam',1,5,1],[18,'sam',6,4,0],[19,'son',4,4,0],[20,'son',1,1,2],[21,'son',4,2,6]];
+const R=[[6,'son',5,3,3],[7,'son',2,1,3],[8,null],[9,'son',5,6,0],[10,'sam',5,6,0],[11,'sam',2,1,3],[12,'sam',6,6,0],[13,'sam',5,3,3],[14,'sam',5,1,1],[15,'son',4,2,2],[16,'sam',4,4,0],[17,'sam',1,5,1],[18,'sam',6,4,0],[19,'son',4,4,0],[20,'son',1,1,2],[21,'son',4,2,2]];
 const NAME={sam:'Sam',son:'Sonny'};
 const pips={1:[5],2:[3,7],3:[3,5,7],4:[1,3,7,9],5:[1,3,5,7,9],6:[1,3,4,6,7,9]};
 const C=[0,[25,25],[50,25],[75,25],[25,50],[50,50],[75,50],[25,75],[50,75],[75,75]];
