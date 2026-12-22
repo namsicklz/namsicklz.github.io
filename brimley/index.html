@@ -4,27 +4,30 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Brimley FC dice room</title>
-<meta name="claude:search" content="A season dashboard for a dice-rolled faux football club, comparing the two people who roll its dice. Shows every roll by matchweek, goals per roll against the dice odds, a luck ledger, the chance of each scoreline, and a verdict on who should roll next. Includes a clickable two-dice roller that scores a match by the same rules.">
+<meta name="claude:search" content="A season dashboard for a dice-rolled faux football club in a fan-run Northern Michigan league, comparing the two people who roll its dice. Shows every matchweek result with the dice behind it, the league table, the remaining fixtures, goals per roll against the dice odds, and a verdict on who should roll next. Includes a clickable two-dice roller that scores a match by the league's rules.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;800&family=Barlow:wght@400;600&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#fff,#0f1a24);--ink:light-dark(#121a22,#eef2f6);--mut:light-dark(#5a6672,#9aa8b5);--line:light-dark(#e3e8ee,#24323f);--field:light-dark(#eef3f8,#162432);--sam:light-dark(#1f63c9,#5b9bf0);--son:light-dark(#e0662a,#e97a3a);--lake:light-dark(#0d4a86,#0a2a48);--warn:light-dark(#fff3c4,#3a3110)}
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0f1a24);--ink:light-dark(#121a22,#eef2f6);--mut:light-dark(#5a6672,#9aa8b5);--line:light-dark(#e3e8ee,#24323f);--field:light-dark(#eef3f8,#162432);--sam:light-dark(#1f63c9,#5b9bf0);--son:light-dark(#e0662a,#e97a3a);--lake:light-dark(#0d4a86,#0a2a48);--warn:light-dark(#fff3c4,#3a3110);--zone:light-dark(#e4eefb,#14283d)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Barlow,system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3,.big{font-family:"Barlow Condensed",Impact,sans-serif;font-weight:800;line-height:1.05;margin:0}
-h1{font-size:clamp(38px,7vw,64px)}h2{font-size:clamp(28px,4vw,38px);margin-bottom:6px}
+h1,h2,h3{font-family:"Barlow Condensed",Impact,sans-serif;font-weight:800;line-height:1.05;margin:0}
+h1{font-size:clamp(38px,7vw,60px)}h2{font-size:clamp(28px,4vw,38px);margin-bottom:6px}
 .wrap{max-width:1240px;margin:0 auto;padding:0 20px}
 section{padding:44px 0;border-top:1px solid var(--line)}
 p{max-width:68ch;margin:6px 0}.mut{color:var(--mut)}
+a{color:inherit}
+.scroll{overflow-x:auto}
 .hero{background:var(--lake);color:#fff;padding:36px 0 40px}
-.hero .wrap{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:28px;align-items:center}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:28px;align-items:center}
 .hero p{color:#d6e4f2}.kick{font-weight:600;color:#bcd3ea;margin-bottom:8px}
 .dice{display:flex;gap:18px;justify-content:center;flex-wrap:wrap}
-.die{width:min(38vw,170px);aspect-ratio:1;border-radius:22%;background:#fff;color:var(--son);padding:6%;box-shadow:0 10px 0 rgba(0,0,0,.25)}.die svg{display:block;width:100%;height:auto}
+.die{width:min(38vw,170px);aspect-ratio:1;border-radius:22%;background:#fff;color:var(--son);padding:6%;box-shadow:0 10px 0 rgba(0,0,0,.25)}
+.die svg{display:block;width:100%;height:auto}
 .die.sm{color:inherit;width:44px;border-radius:9px;padding:2px;box-shadow:none;border:2px solid currentColor;background:var(--bg)}
-
 .die.hit{outline:3px solid currentColor;outline-offset:2px}
+.cap{text-align:center;color:#d6e4f2;font-size:14px;margin-top:10px;width:100%}
 .tally{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:22px}
 .tally div{border-top:3px solid rgba(255,255,255,.4);padding-top:6px}
 .tally b{display:block;font:800 34px/1 "Barlow Condensed",sans-serif}
@@ -33,14 +36,18 @@ p{max-width:68ch;margin:6px 0}.mut{color:var(--mut)}
 .card{background:var(--field);border-radius:12px;padding:16px}
 .card h3{font-size:24px}.pick{font-weight:600;margin-top:6px}
 .sam{color:var(--sam)}.son{color:var(--son)}
-.tl{display:grid;grid-template-columns:repeat(16,minmax(0,1fr));gap:6px;margin-top:18px}
-.mw{text-align:center;font-size:13px;border-radius:10px;padding:8px 2px;background:var(--field);position:relative;cursor:default}
-.mw .g{font:800 28px/1 "Barlow Condensed",sans-serif;display:block;margin:4px 0}
-.mw .p{display:flex;gap:3px;justify-content:center}
+.next{display:flex;flex-wrap:wrap;gap:10px 24px;align-items:baseline;margin-top:18px;padding:14px 16px;border-left:5px solid var(--sam);background:var(--field);border-radius:0 12px 12px 0}
+.next b{font:800 26px/1.1 "Barlow Condensed",sans-serif}
+.tl{display:grid;grid-template-columns:repeat(11,minmax(0,1fr));gap:6px;margin-top:18px}
+.mw{text-align:center;font-size:13px;border-radius:10px;padding:8px 2px 10px;background:var(--field);line-height:1.25}
+.mw .g{font:800 24px/1 "Barlow Condensed",sans-serif;display:block;margin:4px 0 2px;color:var(--ink)}
+.mw .p{display:flex;gap:3px;justify-content:center;margin:5px 0 3px;min-height:22px}
 .mw .p .die.sm{width:22px;padding:0;border-width:1.5px;border-radius:5px}
 .mw.sam{box-shadow:inset 0 -5px 0 var(--sam)}.mw.son{box-shadow:inset 0 -5px 0 var(--son)}
-.mw .g{color:var(--ink)}.mw.flag{background:var(--warn)}
-.mw small{display:block;color:var(--mut)}
+.mw small{display:block;color:var(--mut);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;padding:0 2px}
+.mw .o{color:var(--ink);font-weight:600}
+.mw.big{outline:3px solid var(--son);outline-offset:-3px}
+.mw .tag{font-size:11px;font-weight:600;color:var(--ink);background:var(--warn);border-radius:4px;padding:0 4px;display:inline-block;margin-top:2px}
 .legend{display:flex;gap:18px;flex-wrap:wrap;font-size:14px;margin-top:10px}
 .legend span::before{content:"";display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px;background:currentColor}
 .two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px}
@@ -55,97 +62,143 @@ p{max-width:68ch;margin:6px 0}.mut{color:var(--mut)}
 :root[data-theme=dark] .dist i{background:#4f86bd}
 @media(prefers-color-scheme:dark){:root:not([data-theme=light]) .dist i{background:#4f86bd}}
 .dist b{font-size:15px;margin-top:6px}
+table{border-collapse:collapse;width:100%;font-size:15px}td,th{padding:7px 10px;border-bottom:1px solid var(--line);text-align:left}
+th{font-weight:600;color:var(--mut);font-size:14px}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
+.lt tr.z td{background:var(--zone)}
+.lt tr.me td{background:var(--warn);font-weight:600}
+.pts{display:flex;align-items:center;gap:8px}.pts i{display:block;height:10px;border-radius:0 3px 3px 0;background:var(--mut);opacity:.5}
+.lt tr.me .pts i{background:var(--son);opacity:1}
+.fx td:first-child{white-space:nowrap}
+.chip{font-size:13px;font-weight:600;border-radius:6px;padding:1px 7px;background:var(--warn);white-space:nowrap}
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:18px}
+.facts .card b{font:800 30px/1.05 "Barlow Condensed",sans-serif;display:block;margin:4px 0}
 .roller{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;align-items:center}
 .seg{display:flex;gap:8px;flex-wrap:wrap}
 button{font:600 17px Barlow,sans-serif;min-height:44px;padding:0 20px;border-radius:10px;border:2px solid var(--ink);background:var(--bg);color:var(--ink);cursor:pointer}
 button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
-button.go{background:var(--son);border-color:var(--son);color:#fff;font-size:20px;padding:0 30px}
-button:focus-visible{outline:3px solid var(--sam);outline-offset:2px}
+button.go{background:var(--sam);border-color:var(--sam);color:#fff;font-size:20px;padding:0 30px}
+button:focus-visible{outline:3px solid var(--son);outline-offset:2px}
 #rd{display:flex;gap:18px;margin:18px 0}
-#rd .die{width:120px;background:var(--field);box-shadow:none}
-#rd #res{font:800 40px/1.1 "Barlow Condensed",sans-serif}
+#rd .die{width:120px;background:var(--field);box-shadow:none;color:var(--ink)}
+#res{font:800 40px/1.1 "Barlow Condensed",sans-serif}
 .spin{animation:sp .5s ease-out}@keyframes sp{from{transform:rotate(-200deg) scale(.6)}}
 @media(prefers-reduced-motion:reduce){.spin{animation:none}}
-table{border-collapse:collapse;width:100%;font-size:15px}td,th{padding:7px 10px;border-bottom:1px solid var(--line);text-align:left}
 details{margin-top:18px}summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:center}
 .note{background:var(--warn);border-radius:10px;padding:12px 14px;margin-top:16px;max-width:none}
-@media(max-width:860px){.hero .wrap,.two,.roller{grid-template-columns:minmax(0,1fr)}.who{grid-template-columns:minmax(0,1fr)}.tl{grid-template-columns:repeat(8,minmax(0,1fr))}}
-@media(max-width:600px){table{font-size:13px}.tally{grid-template-columns:repeat(2,minmax(0,1fr))}.row{grid-template-columns:64px minmax(0,1fr) 60px}}
+@media(max-width:860px){.hero .wrap,.two,.roller{grid-template-columns:minmax(0,1fr)}.who,.facts{grid-template-columns:minmax(0,1fr)}.tl{grid-template-columns:repeat(6,minmax(0,1fr))}}
+@media(max-width:600px){table{font-size:13px}td,th{padding:6px 5px}.tally{grid-template-columns:repeat(2,minmax(0,1fr))}.row{grid-template-columns:64px minmax(0,1fr) 60px}.hide-s{display:none}.tl{grid-template-columns:repeat(4,minmax(0,1fr))}}
 </style>
 </head>
 <body>
 <header class="hero">
  <div class="wrap">
   <div>
-   <div class="kick">Brimley FC · Northern Michigan Faux Football League · through matchweek 21</div>
-   <h1>Sonny rolls matchweek 22</h1>
-   <p>Sonny has the hotter hand and one fewer roll than Sam, so handing Sonny the dice evens the books at 8 rolls each. After that, alternate. The dice don't care who throws them, but fairness does.</p>
+   <div class="kick">Brimley Town · NMFL2 · Northern Michigan Faux Football League · through matchweek 22</div>
+   <h1>Brimley beat Royal Kingsford 3–2</h1>
+   <p>Sonny's 5-then-3 sank the second-placed club in NMFL2, and it's Brimley's second win over them this season. Brimley moves to 34 points, three behind the last promotion-playoff place. Sam rolls next, at the leaders.</p>
    <div class="tally">
-    <div><b>20</b><span>goals in 15 rolled matches</span></div>
-    <div><b class="son" style="color:#ffb48a">12</b><span>Sonny · 7 rolls</span></div>
-    <div><b style="color:#a9c8ff">8</b><span>Sam · 8 rolls</span></div>
-    <div><b>2.0</b><span>goals the dice average per match</span></div>
+    <div><b>11–1–10</b><span>won–drawn–lost</span></div>
+    <div><b>34</b><span>points</span></div>
+    <div><b>11th</b><span>provisional, of 20</span></div>
+    <div><b>3 pts</b><span>off 6th, the last playoff spot</span></div>
    </div>
   </div>
-  <div class="dice" aria-label="Sonny's last roll: four and two">
+  <div class="dice" aria-label="Sonny's matchweek 22 roll: five then three">
    <div class="die" id="h1"></div><div class="die" id="h2"></div>
+   <div class="cap">MW22: nothing in the first half, three in the second</div>
   </div>
  </div>
 </header>
 
 <main>
 <section><div class="wrap">
- <h2>Who rolls next: Sonny, 2 votes to 1</h2>
- <p class="mut">Three fair ways to settle it. Two point at Sonny.</p>
+ <h2>Who rolls next: Sam, 2 votes to 1</h2>
+ <p class="mut">Sonny's MW22 roll evened the books at 8 rolls each. Now alternate.</p>
  <div class="who">
-  <div class="card"><h3>Even the count</h3><p>Sam 8 rolls, Sonny 7. One more for Sonny makes it 8–8.</p><div class="pick son">→ Sonny</div></div>
-  <div class="card"><h3>Ride the hotter hand</h3><p>Sonny is at 1.71 goals a roll; Sam at 1.00. Pure superstition, but it's tradition.</p><div class="pick son">→ Sonny</div></div>
-  <div class="card"><h3>Whose turn is it?</h3><p>Sonny threw the last three (MW19–21). Sam hasn't touched the dice since MW18.</p><div class="pick sam">→ Sam</div></div>
+  <div class="card"><h3>Even the count</h3><p>Sam 8 rolls, Sonny 8. Tied, so the dice go back to Sam.</p><div class="pick sam">→ Sam</div></div>
+  <div class="card"><h3>Ride the hotter hand</h3><p>Sonny is at 1.88 goals a roll; Sam at 1.00. Superstition, but it's tradition.</p><div class="pick son">→ Sonny</div></div>
+  <div class="card"><h3>Whose turn is it?</h3><p>Sonny threw the last four (MW19–22). Sam hasn't touched the dice since MW18.</p><div class="pick sam">→ Sam</div></div>
  </div>
- <p class="mut" style="margin-top:14px">Sam isn't "due" a big one: every throw is a fresh 2.0-goal average no matter how cold the last eight were.</p>
+ <div class="next"><b class="sam">MW23: Brimley v Whittemore Wanderers (1st)</b><span>Roll and post in Discord by Saturday, January 2, 12:00 p.m. ET. A missed deadline is an automatic 0–3 loss.</span></div>
+ <p class="mut" style="margin-top:14px">Funny thing: both of you are 5–3 in the league matches you've rolled. The dice don't care who throws them.</p>
 </div></section>
 
 <section><div class="wrap">
- <h2>The season, roll by roll</h2>
- <p>Each match is two dice, one per half. A 1, 2 or 3 scores that many goals; a 4, 5 or 6 scores nothing. Scoring dice are outlined.</p>
- <div class="legend"><span class="sam">Sam rolled</span><span class="son">Sonny rolled</span><span style="color:var(--mut)">No roll logged</span></div>
+ <h2>The season so far, matchweek by matchweek</h2>
+ <p>League results, with the dice from your log underneath. Each match is two dice, one per half: a 1, 2 or 3 scores that many goals, and a 4, 5 or 6 scores nothing. Scoring dice are outlined. MW1–5 came before the log.</p>
+ <div class="legend"><span class="sam">Sam rolled</span><span class="son">Sonny rolled</span><span style="color:var(--mut)">No roll in the log</span></div>
  <div class="tl" id="tl"></div>
+ <p class="note"><b>Forfeits matter:</b> five Brimley wins (MW9, 11, 18, 20, 21) were 3–0 because the other club didn't post a roll by Saturday noon, whatever our dice said. MW8 went the other way: no roll from us, 0–3 loss. <b>One to check:</b> MW6 is in your log as 5 and 3 (3 goals), but the league has it as a 2–0 win at Higgins Lake.</p>
+</div></section>
+
+<section><div class="wrap">
+ <h2>Brimley's two wins over Royal Kingsford</h2>
+ <div class="facts">
+  <div class="card"><span class="mut">Head to head</span><b>4–2 and 3–2</b><p>MW3 at home, MW22 away. A league double over the club in 2nd.</p></div>
+  <div class="card"><span class="mut">Royal Kingsford's leaky spot</span><b>7 of 30</b><p>Of the 30 goals Royal Kingsford have conceded all season, 7 came against Brimley.</p></div>
+  <div class="card"><span class="mut">Whitetail Cup</span><b>Through to round 2</b><p>Brimley beat High Island Stoners 3–0 in round 1 on December 9, against a club from the top division.</p></div>
+ </div>
+</div></section>
+
+<section><div class="wrap">
+ <h2>The table: 11th, but the playoff places are close</h2>
+ <p>Official table after MW21, with Brimley's and Royal Kingsford's MW22 result added. Every other club has a game in hand. 1st is promoted as champion, 2nd is promoted, and 3rd–6th (shaded) go to the promotion playoffs.</p>
+ <div class="scroll"><table class="lt"><thead><tr><th class="n">#</th><th>Club</th><th class="n">P</th><th class="n">W</th><th class="n">D</th><th class="n">L</th><th class="n hide-s">GF</th><th class="n hide-s">GA</th><th class="n">GD</th><th>Pts</th></tr></thead><tbody id="lt"></tbody></table></div>
+ <p class="mut" style="margin-top:10px">Source: <a href="https://nmffl.com/nmfl2/">nmffl.com NMFL2 table</a>, read December 22, 2026.</p>
 </div></section>
 
 <section><div class="wrap two">
  <div>
-  <h2>Sonny is near par, Sam ice cold</h2>
-  <p>Goals scored against what the dice should have produced (2 per roll, black tick).</p>
+  <h2>The run-in: 16 to go</h2>
+  <p>Remaining fixtures, with each opponent's current place. Glennie Town and Pellston Villa haven't scored all season, which points to clubs that don't post rolls. Post ours on time and those should be 3–0 wins.</p>
+  <div class="scroll"><table class="fx"><thead><tr><th>MW</th><th></th><th>Opponent</th><th class="n">Their place</th></tr></thead><tbody id="fx"></tbody></table></div>
+ </div>
+ <div>
+  <h2>What the dice say about the chase</h2>
+  <p>When both clubs roll, the dice give each side the same chances:</p>
+  <div class="row"><span class="num" style="text-align:left">Win</span><div class="track"><div class="bar" style="width:40.6%;color:var(--sam)"></div></div><span class="num">41%</span></div>
+  <div class="row"><span class="num" style="text-align:left">Draw</span><div class="track"><div class="bar" style="width:18.8%;color:var(--mut)"></div></div><span class="num">19%</span></div>
+  <div class="row"><span class="num" style="text-align:left">Loss</span><div class="track"><div class="bar" style="width:40.6%;color:var(--son)"></div></div><span class="num">41%</span></div>
+  <p>That's 1.41 points a match. 14 rolled matches at that rate plus two likely forfeit wins comes to about 26 more points, or <b>roughly 60</b> by April 17.</p>
+  <p class="mut">Marquette Beacons in 6th are on pace for about 67. To reach the playoffs, Brimley needs better-than-average dice or a few more clubs failing to post.</p>
+ </div>
+</div></section>
+
+<section><div class="wrap two">
+ <div>
+  <h2>Sonny near par, Sam ice cold</h2>
+  <p>Goals each roller's dice produced against what average dice give (2 per roll, black tick). Forfeit scores don't count here; this is dice only.</p>
   <div id="ledger"></div>
-  <p class="mut">Sonny is 2 goals short of the dice; Sam is 8 behind. Half of Sam's 16 dice landed on a 5 or 6.</p>
+  <p class="mut">Sonny is 1 goal short of par; Sam is 8 behind. Half of Sam's 16 dice landed on a 5 or 6.</p>
  </div>
  <div>
   <h2>Scoring dice</h2>
   <p>Share of individual dice showing 1, 2 or 3. Fair dice land there half the time.</p>
   <div id="faces"></div>
-  <p class="mut">Sonny is right on the odds (7 of 14). Sam hit 5 of 16, about 31%.</p>
+  <p class="mut">Sonny is exactly on the odds, 8 of 16. Sam hit 5 of 16, about 31%.</p>
  </div>
 </div></section>
 
 <section><div class="wrap two">
  <div>
-  <h2>A clean sheet is the likeliest result</h2>
-  <p>Chance of each goal total from one roll of two dice under these rules. Anything 4+ is rare: 17%.</p>
+  <h2>A shutout is the likeliest single roll</h2>
+  <p>Chance of each goal total from one roll of two dice. A roll of 4 or more happens only 17% of the time.</p>
   <div class="dist" id="dist"></div>
  </div>
  <div>
-  <h2>What actually came up</h2>
-  <p>Brimley's 15 rolls by goals scored, against what the odds would predict.</p>
-  <table class="stack"><thead><tr><th>Goals</th><th>Times rolled</th><th>Expected</th></tr></thead><tbody id="obs"></tbody></table>
+  <h2>What your dice actually rolled</h2>
+  <p>Brimley's 16 logged rolls by goals, against what the odds predict.</p>
+  <table class="stack"><thead><tr><th>Goals</th><th class="n">Times rolled</th><th class="n">Expected</th></tr></thead><tbody id="obs"></tbody></table>
  </div>
 </div></section>
 
 <section><div class="wrap roller">
  <div>
-  <h2>Roll matchweek 22</h2>
-  <p>Pick the roller and throw. Same rules as the league: first die is the first half, second die the second half.</p>
+  <h2>Roll matchweek 23</h2>
+  <p>Pick the roller and throw, using the league's rules: the first die is the first half and the second die is the second half.</p>
   <div class="seg" role="group" aria-label="Who is rolling">
-   <button id="bSon" aria-pressed="true">Sonny</button><button id="bSam" aria-pressed="false">Sam</button>
+   <button id="bSam" aria-pressed="true">Sam</button><button id="bSon" aria-pressed="false">Sonny</button>
   </div>
   <div id="rd"><div class="die" id="r1"></div><div class="die" id="r2"></div></div>
   <button class="go" id="go">Roll the dice</button>
@@ -154,22 +207,38 @@ details{margin-top:18px}summary{cursor:pointer;font-weight:600;min-height:44px;d
   <div id="res">Ready when you are.</div>
   <p id="half" class="mut"></p>
   <p class="mut" id="log"></p>
-  <p class="mut" style="font-size:14px">Just for fun on this page; it doesn't log anything to your spreadsheet.</p>
+  <p class="mut" style="font-size:14px">This roller is just for fun. Real rolls go in the NMFFL Discord.</p>
  </div>
 </div></section>
 
 <section><div class="wrap">
  <h2>The raw log</h2>
  <details><summary>Show every matchweek</summary>
- <table class="stack"><thead><tr><th>Matchweek</th><th>Roller</th><th>Dice</th><th>Goals logged</th></tr></thead><tbody id="raw"></tbody></table>
+ <div class="scroll"><table class="stack"><thead><tr><th>MW</th><th>Opponent</th><th>Result</th><th>Roller</th><th>Dice</th><th>Dice goals</th></tr></thead><tbody id="raw"></tbody></table></div>
  </details>
- <p class="mut" style="margin-top:14px">Source: BRIMLEY_ROLLS.xlsx (matchweeks 6–21). League background: <a href="https://www.protagonistsoccer.com/coverage/gaming-soccer-michigan-rich-schenck-dice">Protagonist Soccer, "It's Faux, Yo"</a>.</p>
+ <p class="mut" style="margin-top:14px">Sources: BRIMLEY_ROLLS.xlsx (MW6–21) plus Sonny's MW22 roll; <a href="https://nmffl.com/nmfl2/nmfl2-current-season/">NMFL2 schedule and results</a>; <a href="https://nmffl.com/competition-rules/">NMFFL competition rules</a>; <a href="https://nmffl.com/whitetail-cup/">Whitetail Cup</a>.</p>
 </div></section>
 </main>
 
 <script>
 {
-const R=[[6,'son',5,3,3],[7,'son',2,1,3],[8,null],[9,'son',5,6,0],[10,'sam',5,6,0],[11,'sam',2,1,3],[12,'sam',6,6,0],[13,'sam',5,3,3],[14,'sam',5,1,1],[15,'son',4,2,2],[16,'sam',4,4,0],[17,'sam',1,5,1],[18,'sam',6,4,0],[19,'son',4,4,0],[20,'son',1,1,2],[21,'son',4,2,2]];
+// [mw, opponent, home?, gf, ga, roller, d1, d2, note]  note: f=forfeit win, x=forfeit loss, c=check
+const S=[[1,'Iron Town United',0,0,0],[2,'Beaver Island',1,0,4],[3,'Royal Kingsford',1,4,2],[4,'Whittemore',0,0,3],[5,'Marquette',1,3,4],
+[6,'Higgins Lake',0,2,0,'son',5,3,'c'],[7,'Red Bull TC',1,3,5,'son',2,1],[8,'Roscommon',0,0,3,null,0,0,'x'],[9,'Glennie Town',1,3,0,'son',5,6,'f'],
+[10,'Royston SSRC',0,0,2,'sam',5,6],[11,'Pellston Villa',1,3,0,'sam',2,1,'f'],[12,'FC Boyne SE',1,0,3,'sam',6,6],[13,'Sleeping Bear',0,3,0,'sam',5,3],
+[14,'ATL Forest',1,1,0,'sam',5,1],[15,'Iron Mountain',0,2,3,'son',4,2],[16,'Soonited',1,0,5,'sam',4,4],[17,'FC Ironwood',0,1,0,'sam',1,5],
+[18,'Hog Island',1,3,0,'sam',6,4,'f'],[19,'Paulding',0,0,2,'son',4,4],[20,'Iron Town United',1,3,0,'son',1,1,'f'],[21,'Beaver Island',0,3,0,'son',4,2,'f'],
+[22,'Royal Kingsford',0,3,2,'son',5,3]];
+// [club, P, W, D, L, GF, GA]
+const T=[['Whittemore Wanderers',21,14,4,3,57,24],['Royal Kingsford FC',22,14,3,5,61,30],['Iron Mountain Loyal',21,13,5,3,47,19],['FC Boyne SE',21,13,4,4,51,22],
+['Paulding Invaders FC',21,12,4,5,50,32],['Marquette Beacons',21,11,4,6,50,39],['Higgins Lake',21,11,3,7,56,30],['FC Ironwood',21,11,3,7,46,32],
+['ATL Forest',21,11,2,8,47,28],['Roscommon Common',21,10,5,6,38,28],['Brimley Town',22,11,1,10,37,38],['Sleeping Bear FC',21,9,6,6,36,28],
+['Royston SSRC',21,8,4,9,30,38],['Soonited',21,7,3,11,39,36],['Red Bull Traverse City',21,7,3,11,25,37],['Beaver Island Mormon Kings',21,7,3,11,26,39],
+['Hog Island FC',21,3,6,12,9,39],['Iron Town United – Negaunee',21,0,7,14,0,48],['Glennie Town FC',21,0,5,16,0,57],['Pellston Villa FC',21,0,3,18,0,61]];
+// [mw, home?, opponent]
+const F=[[23,1,'Whittemore Wanderers'],[24,0,'Marquette Beacons'],[25,1,'Higgins Lake'],[26,0,'Red Bull Traverse City'],[27,1,'Roscommon Common'],[28,0,'Glennie Town FC'],
+[29,1,'Royston SSRC'],[30,0,'Pellston Villa FC'],[31,0,'FC Boyne SE'],[32,1,'Sleeping Bear FC'],[33,0,'ATL Forest'],[34,1,'Iron Mountain Loyal'],
+[35,0,'Soonited'],[36,1,'FC Ironwood'],[37,0,'Hog Island FC'],[38,1,'Paulding Invaders FC']];
 const NAME={sam:'Sam',son:'Sonny'};
 const pips={1:[5],2:[3,7],3:[3,5,7],4:[1,3,7,9],5:[1,3,5,7,9],6:[1,3,4,6,7,9]};
 const C=[0,[25,25],[50,25],[75,25],[25,50],[50,50],[75,50],[25,75],[50,75],[75,75]];
@@ -177,20 +246,27 @@ const svg=n=>`<svg viewBox="0 0 100 100" aria-hidden="true">${pips[n].map(k=>`<c
 const face=(el,n)=>{el.innerHTML=svg(n);el.setAttribute('aria-label','die showing '+n)};
 const g=n=>n<=3?n:0;
 const $=id=>document.getElementById(id);
-face($('h1'),4);face($('h2'),2);
+face($('h1'),5);face($('h2'),3);
 const sd=n=>`<div class="die sm${n<=3?' hit':''}">${svg(n)}</div>`;
-$('tl').innerHTML=R.map(r=>r[1]?`<div class="mw ${r[1]}${r[4]!==g(r[2])+g(r[3])?' flag':''}" title="MW${r[0]}: ${NAME[r[1]]} rolled ${r[2]} and ${r[3]}, ${r[4]} goals"><small>MW${r[0]}</small><span class="g">${r[4]}</span><span class="p ${r[1]}">${sd(r[2])}${sd(r[3])}</span><small>${NAME[r[1]]}</small></div>`:`<div class="mw" title="MW${r[0]}: no roll logged"><small>MW${r[0]}</small><span class="g mut">–</span><small>no roll</small></div>`).join('');
+const res=(f,a)=>f>a?'W':f<a?'L':'D';
+const TAG={f:'forfeit win',x:'no roll',c:'check'};
+$('tl').innerHTML=S.map(([mw,o,h,f,a,r,d1,d2,n])=>`<div class="mw ${r||''}${mw===22?' big':''}" title="MW${mw}: ${h?'v':'at'} ${o}, ${res(f,a)} ${f}–${a}${r?`, ${NAME[r]} rolled ${d1} and ${d2}`:''}"><small>MW${mw}</small><span class="g">${res(f,a)} ${f}–${a}</span><small class="o">${h?'':'at '}${o}</small><span class="p">${r?sd(d1)+sd(d2):''}</span><small>${r?NAME[r]:mw<6?'before log':''}</small>${n?`<span class="tag">${TAG[n]}</span>`:''}</div>`).join('');
+const rows=T.map(t=>({c:t[0],p:t[1],w:t[2],d:t[3],l:t[4],gf:t[5],ga:t[6],gd:t[5]-t[6],pts:t[2]*3+t[3]})).sort((x,y)=>y.pts-x.pts||y.gd-x.gd||y.gf-x.gf);
+$('lt').innerHTML=rows.map((r,i)=>`<tr class="${r.c==='Brimley Town'?'me':i>=2&&i<=5?'z':''}"><td class="n">${i+1}</td><td>${r.c}</td><td class="n">${r.p}</td><td class="n">${r.w}</td><td class="n">${r.d}</td><td class="n">${r.l}</td><td class="n hide-s">${r.gf}</td><td class="n hide-s">${r.ga}</td><td class="n">${r.gd>0?'+':''}${r.gd}</td><td><span class="pts"><b>${r.pts}</b><i style="width:${r.pts/50*70}px"></i></span></td></tr>`).join('');
+const pos=Object.fromEntries(rows.map((r,i)=>[r.c,i+1]));
+const FF={'Glennie Town FC':'likely forfeit win','Pellston Villa FC':'likely forfeit win'};
+$('fx').innerHTML=F.map(([mw,h,o])=>`<tr><td>MW${mw}</td><td class="mut">${h?'Home':'Away'}</td><td>${o}${FF[o]?` <span class="chip">${FF[o]}</span>`:''}</td><td class="n">${pos[o]}</td></tr>`).join('');
 const P={sam:{n:0,gl:0,hit:0},son:{n:0,gl:0,hit:0}};
-R.forEach(r=>{if(!r[1])return;const p=P[r[1]];p.n++;p.gl+=r[4];p.hit+=(r[2]<=3)+(r[3]<=3)});
+S.forEach(s=>{const r=s[5];if(!r)return;const p=P[r];p.n++;p.gl+=g(s[6])+g(s[7]);p.hit+=(s[6]<=3)+(s[7]<=3)});
 const max=20;
-$('ledger').innerHTML=['son','sam'].map(k=>{const p=P[k],e=p.n*2;return `<div class="row ${k}"><span class="num" style="text-align:left">${NAME[k]}</span><div class="track"><div class="bar" style="width:${p.gl/max*100}%" title="${p.gl} goals"></div><div class="exp" style="left:${e/max*100}%" title="${e} expected"></div></div><span class="num">${p.gl} / ${e}</span></div>`}).join('');
-$('faces').innerHTML=['son','sam'].map(k=>{const p=P[k],t=p.n*2,pc=p.hit/t*100;return `<div class="row ${k}"><span class="num" style="text-align:left">${NAME[k]}</span><div class="track"><div class="bar" style="width:${pc}%"></div><div class="exp" style="left:50%" title="50% expected"></div></div><span class="num">${p.hit} of ${t}</span></div>`}).join('');
+$('ledger').innerHTML=['son','sam'].map(k=>{const p=P[k],e=p.n*2;return `<div class="row ${k}"><span class="num" style="text-align:left">${NAME[k]}</span><div class="track"><div class="bar" style="width:${p.gl/max*100}%"></div><div class="exp" style="left:${e/max*100}%"></div></div><span class="num">${p.gl} / ${e}</span></div>`}).join('');
+$('faces').innerHTML=['son','sam'].map(k=>{const p=P[k],t=p.n*2;return `<div class="row ${k}"><span class="num" style="text-align:left">${NAME[k]}</span><div class="track"><div class="bar" style="width:${p.hit/t*100}%"></div><div class="exp" style="left:50%"></div></div><span class="num">${p.hit} of ${t}</span></div>`}).join('');
 const D=[9,6,7,8,3,2,1];
 $('dist').innerHTML=D.map((c,i)=>`<div title="${i} goals: ${c} in 36"><span>${Math.round(c/36*100)}%</span><i style="height:${c/9*80}%"></i><b>${i}</b></div>`).join('');
-const obs=[0,0,0,0,0,0,0];R.forEach(r=>{if(r[1])obs[r[4]]++});
-$('obs').innerHTML=D.map((c,i)=>`<tr><td>${i} goal${i==1?'':'s'}</td><td>${obs[i]}</td><td>${(c/36*15).toFixed(1)}</td></tr>`).join('');
-$('raw').innerHTML=R.map(r=>`<tr><td>${r[0]}</td><td>${r[1]?NAME[r[1]]:'—'}</td><td>${r[1]?r[2]+', '+r[3]:'—'}</td><td>${r[1]?r[4]:'—'}</td></tr>`).join('');
-let who='son';const hist=[];
+const obs=[0,0,0,0,0,0,0];let nr=0;S.forEach(s=>{if(s[5]){obs[g(s[6])+g(s[7])]++;nr++}});
+$('obs').innerHTML=D.map((c,i)=>`<tr><td>${i} goal${i==1?'':'s'}</td><td class="n">${obs[i]}</td><td class="n">${(c/36*nr).toFixed(1)}</td></tr>`).join('');
+$('raw').innerHTML=S.map(([mw,o,h,f,a,r,d1,d2,n])=>`<tr><td>${mw}</td><td>${h?'v':'at'} ${o}</td><td>${res(f,a)} ${f}–${a}${n?` (${TAG[n]})`:''}</td><td>${r?NAME[r]:'—'}</td><td>${r?d1+', '+d2:'—'}</td><td>${r?g(d1)+g(d2):'—'}</td></tr>`).join('');
+let who='sam';const hist=[];
 const set=k=>{who=k;$('bSon').setAttribute('aria-pressed',k==='son');$('bSam').setAttribute('aria-pressed',k==='sam');$('go').style.background=$('go').style.borderColor=`var(--${k})`};
 $('bSon').addEventListener('click',()=>set('son'));$('bSam').addEventListener('click',()=>set('sam'));
 face($('r1'),1);face($('r2'),1);
