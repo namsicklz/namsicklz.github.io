@@ -117,7 +117,7 @@ details{margin-top:18px}summary{cursor:pointer;font-weight:600;min-height:44px;d
  <p class="mut">Sonny's MW22 roll evened the books at 8 rolls each. Now alternate.</p>
  <div class="who">
   <div class="card"><h3>Even the count</h3><p>Sam 8 rolls, Sonny 8. Tied, so the dice go back to Sam.</p><div class="pick sam">→ Sam</div></div>
-  <div class="card"><h3>Ride the hotter hand</h3><p>Sonny is at 1.88 goals a roll; Sam at 1.00. Superstition, but it's tradition.</p><div class="pick son">→ Sonny</div></div>
+  <div class="card"><h3>Ride the hotter hand</h3><p>Sonny is at 1.75 goals a roll; Sam at 1.00. Superstition, but it's tradition.</p><div class="pick son">→ Sonny</div></div>
   <div class="card"><h3>Whose turn is it?</h3><p>Sonny threw the last four (MW19–22). Sam hasn't touched the dice since MW18.</p><div class="pick sam">→ Sam</div></div>
  </div>
  <div class="next"><b class="sam">MW23: Brimley v Whittemore Wanderers (1st)</b><span>Roll and post in Discord by Saturday, January 2, 12:00 p.m. ET. A missed deadline is an automatic 0–3 loss.</span></div>
@@ -129,7 +129,7 @@ details{margin-top:18px}summary{cursor:pointer;font-weight:600;min-height:44px;d
  <p>League results, with the dice from your log underneath. Each match is two dice, one per half: a 1, 2 or 3 scores that many goals, and a 4, 5 or 6 scores nothing. Scoring dice are outlined. MW1–5 came before the log.</p>
  <div class="legend"><span class="sam">Sam rolled</span><span class="son">Sonny rolled</span><span style="color:var(--mut)">No roll in the log</span></div>
  <div class="tl" id="tl"></div>
- <p class="note"><b>Forfeits matter:</b> five Brimley wins (MW9, 11, 18, 20, 21) were 3–0 because the other club didn't post a roll by Saturday noon, whatever our dice said. MW8 went the other way: no roll from us, 0–3 loss. <b>One to check:</b> MW6 is in your log as 5 and 3 (3 goals), but the league has it as a 2–0 win at Higgins Lake.</p>
+ <p class="note"><b>Forfeits matter:</b> five Brimley wins (MW9, 11, 18, 20, 21) were 3–0 because the other club didn't post a roll by Saturday noon, whatever our dice said. MW8 went the other way: no roll from us, 0–3 loss.</p>
 </div></section>
 
 <section><div class="wrap">
@@ -170,7 +170,7 @@ details{margin-top:18px}summary{cursor:pointer;font-weight:600;min-height:44px;d
   <h2>Sonny near par, Sam ice cold</h2>
   <p>Goals each roller's dice produced against what average dice give (2 per roll, black tick). Forfeit scores don't count here; this is dice only.</p>
   <div id="ledger"></div>
-  <p class="mut">Sonny is 1 goal short of par; Sam is 8 behind. Half of Sam's 16 dice landed on a 5 or 6.</p>
+  <p class="mut">Sonny is 2 goals short of par; Sam is 8 behind. Half of Sam's 16 dice landed on a 5 or 6.</p>
  </div>
  <div>
   <h2>Scoring dice</h2>
@@ -216,15 +216,15 @@ details{margin-top:18px}summary{cursor:pointer;font-weight:600;min-height:44px;d
  <details><summary>Show every matchweek</summary>
  <div class="scroll"><table class="stack"><thead><tr><th>MW</th><th>Opponent</th><th>Result</th><th>Roller</th><th>Dice</th><th>Dice goals</th></tr></thead><tbody id="raw"></tbody></table></div>
  </details>
- <p class="mut" style="margin-top:14px">Sources: BRIMLEY_ROLLS.xlsx (MW6–21) plus Sonny's MW22 roll; <a href="https://nmffl.com/nmfl2/nmfl2-current-season/">NMFL2 schedule and results</a>; <a href="https://nmffl.com/competition-rules/">NMFFL competition rules</a>; <a href="https://nmffl.com/whitetail-cup/">Whitetail Cup</a>.</p>
+ <p class="mut" style="margin-top:14px">Sources: BRIMLEY_ROLLS.xlsx (MW6–22); <a href="https://nmffl.com/nmfl2/nmfl2-current-season/">NMFL2 schedule and results</a>; <a href="https://nmffl.com/competition-rules/">NMFFL competition rules</a>; <a href="https://nmffl.com/whitetail-cup/">Whitetail Cup</a>.</p>
 </div></section>
 </main>
 
 <script>
 {
-// [mw, opponent, home?, gf, ga, roller, d1, d2, note]  note: f=forfeit win, x=forfeit loss, c=check
+// [mw, opponent, home?, gf, ga, roller, d1, d2, note]  note: f=forfeit win, x=forfeit loss
 const S=[[1,'Iron Town United',0,0,0],[2,'Beaver Island',1,0,4],[3,'Royal Kingsford',1,4,2],[4,'Whittemore',0,0,3],[5,'Marquette',1,3,4],
-[6,'Higgins Lake',0,2,0,'son',5,3,'c'],[7,'Red Bull TC',1,3,5,'son',2,1],[8,'Roscommon',0,0,3,null,0,0,'x'],[9,'Glennie Town',1,3,0,'son',5,6,'f'],
+[6,'Higgins Lake',0,2,0,'son',4,2],[7,'Red Bull TC',1,3,5,'son',2,1],[8,'Roscommon',0,0,3,null,0,0,'x'],[9,'Glennie Town',1,3,0,'son',5,6,'f'],
 [10,'Royston SSRC',0,0,2,'sam',5,6],[11,'Pellston Villa',1,3,0,'sam',2,1,'f'],[12,'FC Boyne SE',1,0,3,'sam',6,6],[13,'Sleeping Bear',0,3,0,'sam',5,3],
 [14,'ATL Forest',1,1,0,'sam',5,1],[15,'Iron Mountain',0,2,3,'son',4,2],[16,'Soonited',1,0,5,'sam',4,4],[17,'FC Ironwood',0,1,0,'sam',1,5],
 [18,'Hog Island',1,3,0,'sam',6,4,'f'],[19,'Paulding',0,0,2,'son',4,4],[20,'Iron Town United',1,3,0,'son',1,1,'f'],[21,'Beaver Island',0,3,0,'son',4,2,'f'],
@@ -249,7 +249,7 @@ const $=id=>document.getElementById(id);
 face($('h1'),5);face($('h2'),3);
 const sd=n=>`<div class="die sm${n<=3?' hit':''}">${svg(n)}</div>`;
 const res=(f,a)=>f>a?'W':f<a?'L':'D';
-const TAG={f:'forfeit win',x:'no roll',c:'check'};
+const TAG={f:'forfeit win',x:'no roll'};
 $('tl').innerHTML=S.map(([mw,o,h,f,a,r,d1,d2,n])=>`<div class="mw ${r||''}${mw===22?' big':''}" title="MW${mw}: ${h?'v':'at'} ${o}, ${res(f,a)} ${f}–${a}${r?`, ${NAME[r]} rolled ${d1} and ${d2}`:''}"><small>MW${mw}</small><span class="g">${res(f,a)} ${f}–${a}</span><small class="o">${h?'':'at '}${o}</small><span class="p">${r?sd(d1)+sd(d2):''}</span><small>${r?NAME[r]:mw<6?'before log':''}</small>${n?`<span class="tag">${TAG[n]}</span>`:''}</div>`).join('');
 const rows=T.map(t=>({c:t[0],p:t[1],w:t[2],d:t[3],l:t[4],gf:t[5],ga:t[6],gd:t[5]-t[6],pts:t[2]*3+t[3]})).sort((x,y)=>y.pts-x.pts||y.gd-x.gd||y.gf-x.gf);
 $('lt').innerHTML=rows.map((r,i)=>`<tr class="${r.c==='Brimley Town'?'me':i>=2&&i<=5?'z':''}"><td class="n">${i+1}</td><td>${r.c}</td><td class="n">${r.p}</td><td class="n">${r.w}</td><td class="n">${r.d}</td><td class="n">${r.l}</td><td class="n hide-s">${r.gf}</td><td class="n hide-s">${r.ga}</td><td class="n">${r.gd>0?'+':''}${r.gd}</td><td><span class="pts"><b>${r.pts}</b><i style="width:${r.pts/50*70}px"></i></span></td></tr>`).join('');
